@@ -83,6 +83,7 @@ if (preg_match('#^/v1/translate/ai/file/([a-f0-9]+)(/status|/translation)?$#', $
     }
     $data = json_decode((string)file_get_contents($job), true);
     if ($method === 'DELETE') {
+        // nosemgrep: unlink-use -- test stand-in: the ID is checked against [a-f0-9]+ above
         unlink($job);
         http_response_code(204);
         return;

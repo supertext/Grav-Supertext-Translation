@@ -48,6 +48,7 @@ final class StateStore
                 return false;
             }
             if (!@rename($tmp, $this->file)) {
+                // nosemgrep: unlink-use -- removes our own temp file (random name next to the state file)
                 @unlink($tmp);
                 return false;
             }

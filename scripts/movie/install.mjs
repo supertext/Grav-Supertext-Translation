@@ -39,6 +39,7 @@ const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'grav-movie-install-'));
 await page.goto('about:blank');
 const kit = await MovieKit.start(page, { workDir, assets: here('assets'), voiceCache: here('voice-cache') });
 const ripple = () => page.evaluate(([x, y]) => window.__stk?.ripple(x, y), [kit.cursor.x, kit.cursor.y]);
+// nosemgrep: detect-non-literal-regexp -- movie script: name is one of its own menu labels
 const nav = (name) => page.locator('aside a, nav a').filter({ hasText: new RegExp(`^\\s*${name}\\b`) }).first();
 
 /** More commands in the terminal kit.terminal() opened (same look; kit.terminal() would start a new one). */

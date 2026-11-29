@@ -46,6 +46,7 @@ final class PageFile
     {
         $tmp = $path . '.tmp-' . bin2hex(random_bytes(4));
         if (@file_put_contents($tmp, $this->toString()) === false || !@rename($tmp, $path)) {
+            // nosemgrep: unlink-use -- removes our own temp file (random name next to the page)
             @unlink($tmp);
             throw new \RuntimeException('Cannot write ' . basename($path) . '. Please check the folder permissions.');
         }

@@ -120,6 +120,7 @@ def api(method, path, token, body=None):
         method=method,
         headers={"X-API-Token": token, "Content-Type": "application/json"},
     )
+    # nosemgrep: dynamic-urllib-use-detected -- docs script: calls the local demo's API at a URL from its own settings
     return json.load(urllib.request.urlopen(request))
 
 
@@ -129,6 +130,7 @@ def token(username, password):
         data=json.dumps({"username": username, "password": password}).encode(),
         headers={"Content-Type": "application/json"},
     )
+    # nosemgrep: dynamic-urllib-use-detected -- docs script: calls the local demo's API at a URL from its own settings
     return json.load(urllib.request.urlopen(request))["data"]["access_token"]
 
 
