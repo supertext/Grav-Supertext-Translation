@@ -333,6 +333,7 @@ Dependabot opens weekly pull requests (minor and patch updates grouped). Major u
 
 - `phpunit/phpunit` >=13: PHPUnit 13 needs PHP 8.4; the plugin supports PHP 8.3 (CI tests 8.3).
 - `symfony/yaml` >=8: Symfony 8 needs PHP 8.4; the plugin supports PHP 8.3 (CI tests 8.3), and Grav 2 itself requires `symfony/yaml` ^7, so the tests use the version Grav runs.
+- `php` image (demo) minor lines (8.5 → 8.6): a new PHP line for the demo is a decision; `php:8.6-apache` made the demo answer 500 in December 2026, so the demo stays on `php:8.5-apache` (its digest is still updated).
 
 Remove a rule when the plugin's minimum version (PHP, CMS) moves up far enough.
 
