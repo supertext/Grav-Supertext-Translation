@@ -19,7 +19,7 @@ Grav 2 replaced its classic admin with **Admin2**, a single-page app that talks 
 | Translation files | `classes/FileExchange.php` | Export for translation / Import translation: references, jobs, import statuses (the SDK's `Files\TranslationFiles`). Independent of Grav (testable). |
 | Markdown | `classes/Markdown/MarkdownDocument.php`, `InlineConverter.php` | Splits the Markdown body into blocks and back; converts inline Markdown to HTML and back. |
 | Supertext SDK | `lib/supertext-sdk/` | The bundled [Supertext SDK for PHP](https://github.com/Supertext/Supertext-API-SDK-Guide/tree/main/sdk/php) 0.5.0: the client (protocol, retries, HTML packing, the list of Supertext languages, error codes), the API key check and the translation files (`Files\TranslationFiles`, no API calls) (see *Supertext API protocol* and *Bundled Supertext SDK*). |
-| Supertext Plugin Health | `lib/supertext-plugin-health/` | The bundled [Supertext Plugin Health](https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health) 0.1.0 (PHP): version reports to the Commando Center, the key check result and the ping answer (see *Supertext Plugin Health*). |
+| Supertext Plugin Health | `lib/supertext-plugin-health/` | The bundled [Supertext Plugin Health](https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health) 0.1.0 (PHP): version reports to the Commando Center, the key check result and the ping answer (see *Supertext Plugin Health*). |
 | Supertext client | `classes/Api/SupertextClient.php`, `SupertextException.php` | The plugin's layer over the SDK: translates into several languages in parallel, sends languages with *Translation review* through the review service (`fromSettings()`, a second SDK client) and turns the SDK's error codes into the plugin's translatable reasons. |
 | Version | `classes/PluginVersion.php` | The version from `blueprints.yaml`, sent to Supertext in the User-Agent (`Grav-Supertext-Translation/<version>`) and in the version reports. |
 | Settings | `classes/Settings.php`, `blueprints.yaml`, `supertext-translation.yaml` | Settings with defaults, the Admin2 form, defaults file. |
@@ -137,15 +137,15 @@ The plugin ships the SDK in `lib/supertext-sdk/`: its PHP sources, `LICENSE`, `C
 
 ### Supertext Plugin Health
 
-The version reports, the key check result and the ping answer (see *Version reports and API key check*) come from [Supertext Plugin Health](https://github.com/Supertext/Commando-Center-Supertext-Translation/tree/main/plugin-health), a dependency-free library in the Commando Center repository (`plugin-health/php`). It has been out of the SDK since SDK 0.3.0 and doesn't need it: `Reporting` passes it the SDK's key check (`CallableKeyChecker` with `Client::checkApiKey()` and `Protocol::apiKeyFingerprint()`) and `Supertext::SDK_VERSION`. The plugin ships it in `lib/supertext-plugin-health/` like the SDK: PHP sources, `LICENSE`, `COMMIT`, `VERSION` and a short README, namespace `Supertext\PluginHealth` changed to `Supertext\GravTranslation\PluginHealth` (and `…\PluginHealth\Http`), loaded by the plugin's autoloader and mapped in `composer.json`.
+The version reports, the key check result and the ping answer (see *Version reports and API key check*) come from [Supertext Plugin Health](https://github.com/Supertext/PluginHealth-Supertext-Translation/tree/main/plugin-health), a dependency-free library in the Commando Center repository (`plugin-health/php`). It has been out of the SDK since SDK 0.3.0 and doesn't need it: `Reporting` passes it the SDK's key check (`CallableKeyChecker` with `Client::checkApiKey()` and `Protocol::apiKeyFingerprint()`) and `Supertext::SDK_VERSION`. The plugin ships it in `lib/supertext-plugin-health/` like the SDK: PHP sources, `LICENSE`, `COMMIT`, `VERSION` and a short README, namespace `Supertext\PluginHealth` changed to `Supertext\GravTranslation\PluginHealth` (and `…\PluginHealth\Http`), loaded by the plugin's autoloader and mapped in `composer.json`.
 
 - Update it with `scripts/vendor-plugin-health.sh <tag>` (e.g. `plugin-health-v0.1.0`; default `main`; `PLUGIN_HEALTH_DIR=<clone>` uses a local clone of the Commando Center repository), run `composer test`, and commit with a CHANGELOG entry.
-- Never edit the copy: fix it in Commando-Center-Supertext-Translation/plugin-health, then re-run the script. PHPStan reads it (`scanDirectories`) but doesn't analyse it.
+- Never edit the copy: fix it in PluginHealth-Supertext-Translation/plugin-health, then re-run the script. PHPStan reads it (`scanDirectories`) but doesn't analyse it.
 - Its built-in transport uses ext-curl too; in the tests `ReportTransport` sends its reports through the SDK transport given to `Reporting`.
 
 ## Version reports and API key check
 
-Every Supertext plugin checks its API key automatically and reports its versions to the Supertext Commando Center (protocol: Commando-Center-Supertext-Translation → `docs/DEVELOPER.md` → *Report protocol*). The protocol is Supertext Plugin Health's `InstallationReporter`; `classes/Reporting/` only feeds it:
+Every Supertext plugin checks its API key automatically and reports its versions to the Supertext Commando Center (protocol: PluginHealth-Supertext-Translation → `docs/DEVELOPER.md` → *Report protocol*). The protocol is Supertext Plugin Health's `InstallationReporter`; `classes/Reporting/` only feeds it:
 
 | Option | Value |
 | --- | --- |

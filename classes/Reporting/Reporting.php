@@ -16,7 +16,7 @@ use Supertext\GravTranslation\Sdk\V1\Protocol;
 
 /**
  * The plugin's side of the Supertext Commando Center: version reports, the automatic API key
- * check and the callback ping (Commando-Center-Supertext-Translation → docs/DEVELOPER.md →
+ * check and the callback ping (PluginHealth-Supertext-Translation → docs/DEVELOPER.md →
  * Report protocol). The protocol itself is Supertext Plugin Health's InstallationReporter
  * (lib/supertext-plugin-health), with the Supertext SDK's checkApiKey() as key checker; this class
  * only gives it what Grav knows (site URL, versions, the ping URL) and keeps its state in a StateStore.
