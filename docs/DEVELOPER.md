@@ -286,7 +286,7 @@ The demo runs on Railway (project `supertext-cms-demos-php`, service `Grav`, reg
 
 - **URL:** https://grav-production.up.railway.app, admin at `/admin`
 - **Healthcheck:** `/en`.
-- **Image:** `php:8.5-apache` (only the prefork MPM is loaded at start, see the entrypoint), Grav + Admin2 2.2.36 from its GitHub release, the plugin copied from this repository.
+- **Image:** `php:8.5-apache` (only the prefork MPM is loaded at start, see the entrypoint), Grav + Admin2 2.2.41 from its GitHub release, the plugin copied from this repository.
 - **Volume** at `/data`: `user/pages`, `user/accounts`, `user/config` and `user/data` are symlinked there. Grav core, plugins and themes always come from the image, so a deploy updates the plugin.
 - **On every start** (`demo/entrypoint.sh`): seeds the sample pages on a fresh volume, merges the languages (`en` source, `de`, `fr`) into `system.yaml` (`demo/configure.php`), writes the plugin settings only if there are none yet (`de` → `de-CH`, `fr` → `fr-CH`), creates the demo accounts (`demo/seed-accounts.php`), then starts Apache on `$PORT`.
 
@@ -307,7 +307,7 @@ Grav has an editor role only as permissions, not as a named role; the editor acc
 
 ## Code quality and security checks
 
-- **Security scan** workflow (`.github/workflows/security-scan.yml`; on code changes, pull requests, weekly on Monday and by hand): [Semgrep](https://semgrep.dev) (`p/default`, `p/php`, `p/javascript`, `p/secrets`, `p/owasp-top-ten`, `p/github-actions`, `p/dockerfile`) fails on any finding. Accepted findings carry a `nosemgrep: <rule> -- <reason>` comment on the line before; the bundled Supertext SDK and Plugin Health copies are excluded (they are scanned in their own repos). Locally: `pipx install semgrep==1.187.0`, then the `semgrep scan` command from the workflow in the repo root.
+- **Security scan** workflow (`.github/workflows/security-scan.yml`; on code changes, pull requests, weekly on Monday and by hand): [Semgrep](https://semgrep.dev) (`p/default`, `p/php`, `p/javascript`, `p/secrets`, `p/owasp-top-ten`, `p/github-actions`, `p/dockerfile`) fails on any finding. Accepted findings carry a `nosemgrep: <rule> -- <reason>` comment on the line before; the bundled Supertext SDK and Plugin Health copies are excluded (they are scanned in their own repos). Locally: `pipx install semgrep==1.188.0`, then the `semgrep scan` command from the workflow in the repo root.
 - **Base images** in the Dockerfiles are pinned by digest (`image:tag@sha256:…`, OpenSSF Scorecard: *Pinned-Dependencies*), so a build always gets the image that was tested; Dependabot's `docker` entry updates the digests and minor/patch tags weekly (majors are ignored: a new Node or PHP line is a decision). To change a base image by hand, take the new tag's digest from the registry.
 - **Scorecard** workflow (`.github/workflows/scorecard.yml`; weekly, on every push to `main` and when branch protection changes): [OpenSSF Scorecard](https://scorecard.dev) scores the repo's security practices (pinned actions, token permissions, branch protection, dependency updates, static analysis); findings appear under *Security → Code scanning*, results are published to the public Scorecard API.
 - **Checks** (`.github/workflows/checks.yml`): on every push and pull request, [actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://docs.zizmor.sh) lint the workflows. On pull requests, dependency review fails a PR that adds a package with a known vulnerability (moderate or worse). Third-party actions are pinned to commit SHAs (Dependabot keeps them current); checkouts don't keep credentials, and workflows get `contents: read` unless a job needs more (the release job: `contents: write`).
@@ -315,7 +315,7 @@ Grav has an editor role only as permissions, not as a named role; the editor acc
 - **PHPStan** (job `phpstan` in `ci.yml`, config `phpstan.neon`): level 5 on the plugin's own code (`supertext-translation.php`, `classes/`), not the tests, `demo/` or the bundled SDK (`lib/`, checked in its own repository). Grav isn't a Composer package, so the job unpacks the same Grav + Admin2 release as the demo into `.grav/` (git-ignored); PHPStan reads Grav core and the API plugin's classes from there. Locally:
 
   ```bash
-  mkdir .grav && curl -fsSL https://github.com/getgrav/grav/releases/download/2.2.36/grav-admin-v2.2.36.zip -o .grav/grav.zip && unzip -q .grav/grav.zip -d .grav
+  mkdir .grav && curl -fsSL https://github.com/getgrav/grav/releases/download/2.2.41/grav-admin-v2.2.41.zip -o .grav/grav.zip && unzip -q .grav/grav.zip -d .grav
   phpstan analyse            # or: php phpstan.phar analyse
   ```
 

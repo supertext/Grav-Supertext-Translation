@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Tested with Grav 2.2.36 (CI and demo).
+- Tested with Grav 2.2.41 (CI and demo).
 
 ## 1.1.0 — 2026-11-26
 
