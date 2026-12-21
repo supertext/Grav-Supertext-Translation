@@ -209,7 +209,7 @@ So that Supertext support knows which versions are in use, the plugin sends a sh
 https://<your site>/api/v1/supertext/ping?challenge=<random text>
 ```
 
-It needs no login and answers only with `{"ok":true,"plugin":"Grav-Supertext-Translation","challenge":"…"}`: no versions, no settings, no content. While version information is off it answers HTTP 404. If you changed the API plugin's route (`plugins.api.route`), the address follows it. A firewall, maintenance mode or a login wall in front of `/api/` makes the site show as "not reachable" at Supertext; the plugin works either way.
+It needs no login and answers only with `{"ok":true,"plugin":"grav-supertext-translation","challenge":"…"}`: no versions, no settings, no content. While version information is off it answers HTTP 404. If you changed the API plugin's route (`plugins.api.route`), the address follows it. A firewall, maintenance mode or a login wall in front of `/api/` makes the site show as "not reachable" at Supertext; the plugin works either way.
 
 ## Who can translate
 

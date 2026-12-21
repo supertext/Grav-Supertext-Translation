@@ -68,7 +68,7 @@ final class ReportingTest extends TestCase
         self::assertSame(['GET https://api.supertext.com/v1/features', 'POST https://center.test/api/v1/report'], $this->http->calls());
 
         $report = $this->http->reports[0];
-        self::assertSame('Grav-Supertext-Translation', $report['plugin']['name']);
+        self::assertSame('grav-supertext-translation', $report['plugin']['name']);
         self::assertSame('0.2.0', $report['plugin']['version']);
         self::assertSame(['name' => 'Grav', 'version' => '2.2.4'], $report['system']);
         self::assertSame('PHP', $report['runtime']['name']);
@@ -234,7 +234,7 @@ final class ReportingTest extends TestCase
         $ok = Reporting::ping('abcdefghijklmnop1234', true);
         self::assertSame(200, $ok->status);
         self::assertSame(['Content-Type' => 'application/json', 'Cache-Control' => 'no-store'], $ok->headers);
-        self::assertSame('{"ok":true,"plugin":"Grav-Supertext-Translation","challenge":"abcdefghijklmnop1234"}', $ok->body);
+        self::assertSame('{"ok":true,"plugin":"grav-supertext-translation","challenge":"abcdefghijklmnop1234"}', $ok->body);
 
         self::assertSame(400, Reporting::ping('<script>', true)->status);
         self::assertSame(400, Reporting::ping(null, true)->status);

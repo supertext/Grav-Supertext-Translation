@@ -28,6 +28,8 @@ final class Reporting
 {
     /** The GitHub repository name, as the Commando Center expects it. */
     public const PLUGIN_NAME = 'Grav-Supertext-Translation';
+    /** The plugin's slug for Supertext Plugin Health: its GitHub repository name in lower case (integrations-demo-assets → DEMOS.md). */
+    public const PLUGIN_SLUG = 'grav-supertext-translation';
 
     /** Path of the public ping route below the API plugin's base (/api/v1). */
     public const PING_PATH = '/supertext/ping';
@@ -67,7 +69,7 @@ final class Reporting
         return new InstallationReporter(
             enabled: $this->enabled,
             siteUrl: $this->siteUrl,
-            pluginName: self::PLUGIN_NAME,
+            pluginName: self::PLUGIN_SLUG,
             pluginVersion: $this->pluginVersion,
             systemName: 'Grav',
             keyChecker: $this->keyChecker(),
@@ -179,6 +181,6 @@ final class Reporting
     /** The answer of the public ping route. */
     public static function ping(?string $challenge, bool $enabled): PingResponse
     {
-        return InstallationReporter::pingResponse($challenge, self::PLUGIN_NAME, $enabled);
+        return InstallationReporter::pingResponse($challenge, self::PLUGIN_SLUG, $enabled);
     }
 }
