@@ -3,7 +3,9 @@
 ## Unreleased
 
 - Version reports and the ping answer name the plugin by its slug, `grav-supertext-translation`: the GitHub repository name in lower case, the identifier Supertext uses for it everywhere (admin plane, platform-api, Plugin Health). It sent `Grav-Supertext-Translation` before; Plugin Health maps the old name, so the installation keeps its history. Requests to the Supertext API keep their User-Agent.
-- Tested with Grav 2.2.45 (CI and demo).
+- Tested with Grav 2.2.48 (CI and demo).
+- Changed: bundled Supertext SDK 0.7.0 → 0.8.3. Importing a reviewed HTML translation file now accepts a link or image address that is exactly the one in the current source; before, such a segment could be refused as `invalid_markup`. The SDK also brings Supertext's platform API (API v2), which the plugin doesn't use yet.
+- Changed: development tooling: PHPUnit 12.5.50, symfony/yaml 7.4.27, PHPStan 2.4.1, Playwright 1.66.1, Semgrep 1.190.0.
 
 ## 1.1.0 — 2026-11-26
 

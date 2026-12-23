@@ -186,10 +186,10 @@ jobs:
         if: failure()
         run: |
           mkdir -p e2e-debug
-          cp -r tests/e2e/artifacts e2e-debug/ 2>/dev/null || true
+          cp -R tests/e2e/artifacts e2e-debug/ 2>/dev/null || true
           docker logs demo-live > e2e-debug/demo-live.log 2>&1 || true
           docker exec demo-live sh -c 'cat /var/www/html/logs/grav.log' > e2e-debug/demo-live-grav.log 2>&1 || true
-          cp -r "$RUNNER_TEMP/grav-live/user/pages" e2e-debug/demo-live-pages 2>/dev/null || true
+          cp -R "$RUNNER_TEMP/grav-live/user/pages" e2e-debug/demo-live-pages 2>/dev/null || true
           cp "$RUNNER_TEMP/screenshots/screenshots/stand-in.log" "$RUNNER_TEMP/screenshots/screenshots/grav.log" e2e-debug/ 2>/dev/null || true
 
       - name: Upload logs for debugging
